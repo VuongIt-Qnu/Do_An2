@@ -1,0 +1,73 @@
+# spring:
+#   application:
+#     name: hotel-management
+
+#   # ================== PostgreSQL Configuration ==================
+#   datasource:
+#     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:hotel_db}
+#     username: ${POSTGRES_USER:hotel_user}
+#     password: ${POSTGRES_PASSWORD:hotel_password_123}
+#     driver-class-name: org.postgresql.Driver
+
+#   # JPA & Hibernate
+#   jpa:
+#     hibernate:
+#       ddl-auto: update          # update = tự tạo/sửa bảng (dùng cho dev). Production nên dùng "validate" hoặc "none"
+#     show-sql: true              # Hiển thị câu SQL trong console (tắt khi production)
+#     properties:
+#       hibernate:
+#         dialect: org.hibernate.dialect.PostgreSQLDialect
+#         format_sql: true
+#     open-in-view: false
+
+#   # ================== MongoDB Configuration ==================
+#   data:
+#     mongodb:
+#       uri: mongodb://${MONGO_HOST:mongodb}:${MONGO_PORT:27017}/${MONGO_DB:hotel_logs}
+#       # Nếu MongoDB có user/password thì dùng dạng sau:
+#       # uri: mongodb://${MONGO_USER:}:${MONGO_PASSWORD:}@${MONGO_HOST:mongodb}:${MONGO_PORT:27017}/${MONGO_DB:hotel_logs}
+
+#   # ================== Server Configuration ==================
+#   server:
+#     port: 8080
+#     servlet:
+#       context-path: /
+
+#   # ================== Jackson (Date format) ==================
+#   jackson:
+#     time-zone: Asia/Ho_Chi_Minh
+#     date-format: yyyy-MM-dd HH:mm:ss
+
+# # ================== Logging ==================
+# logging:
+#   level:
+#     com.hotel: DEBUG
+#     org.springframework.web: INFO
+#     org.hibernate.SQL: DEBUG
+#     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# # ================== CORS Configuration (cho React gọi API) ==================
+# cors:
+#   allowed-origin: "http://localhost:3000"   # Frontend chạy trên port 80 trong Docker, nhưng dev thì 3000
+
+# # ================== JWT Configuration ==================
+# jwt:
+#   secret: "your-super-secret-key-hotel-management-2026-change-in-production"
+#   expiration: 86400000        # 24 hours (milliseconds)
+#   refresh-expiration: 604800000  # 7 days
+
+# # ================== Application Specific ==================
+# hotel:
+#   default-currency: VND
+#   timezone: Asia/Ho_Chi_Minh
+
+spring:
+  application:
+    name: hotel-management
+
+  profiles:
+    active: docker   # thay bằng "default" khi chạy local
+
+  jackson:
+    time-zone: Asia/Ho_Chi_Minh
+    date-format: yyyy-MM-dd HH:mm:ss
